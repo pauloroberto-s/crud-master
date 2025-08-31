@@ -1,0 +1,135 @@
+/* Variáveis */
+:root {
+    --primary-color: #6E44FF;
+    --secondary-color: #FF9E16;
+    --success-color: #48BB78;
+    --danger-color: #F56565;
+    --dark-color: #2D3748;
+    --light-color: #F8F9FA;
+    --text-color: #2D3748;
+    --text-light: #718096;
+    --border-color: #E2E8F0;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+/* Botão base */
+.button {
+    border: none;
+    height: 45px;
+    padding: 0 24px;
+    background: linear-gradient(120deg, var(--primary-color), #7B60D3);
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    border-radius: var(--border-radius);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: var(--transition);
+}
+
+.button:hover::before {
+    left: 100%;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(110, 68, 255, 0.3);
+}
+
+/* Cores para os botões */
+.button.blue {
+    background: linear-gradient(120deg, #4299E1, #3182CE);
+    box-shadow: 0 4px 10px rgba(66, 153, 225, 0.3);
+}
+
+.button.blue:hover {
+    box-shadow: 0 6px 15px rgba(66, 153, 225, 0.4);
+}
+
+.button.green {
+    background: linear-gradient(120deg, var(--success-color), #38A169);
+    box-shadow: 0 4px 10px rgba(72, 187, 120, 0.3);
+}
+
+.button.green:hover {
+    box-shadow: 0 6px 15px rgba(72, 187, 120, 0.4);
+}
+
+.button.red {
+    background: linear-gradient(120deg, var(--danger-color), #E53E3E);
+    box-shadow: 0 4px 10px rgba(245, 101, 101, 0.3);
+}
+
+.button.red:hover {
+    box-shadow: 0 6px 15px rgba(245, 101, 101, 0.4);
+}
+
+/* Novas variações de botões */
+.button.purple {
+    background: linear-gradient(120deg, #9F7AEA, #805AD5);
+    box-shadow: 0 4px 10px rgba(159, 122, 234, 0.3);
+}
+
+.button.outline {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    box-shadow: none;
+}
+
+.button.outline:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Estilo mobile */
+@media (max-width: 480px) {
+    .button.mobile {
+        color: transparent;
+        font-size: 0;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        position: fixed;
+        top: 85vh;
+        left: 80vw;
+        background: linear-gradient(135deg, var(--primary-color), #7B60D3);
+        box-shadow: 0 6px 15px rgba(110, 68, 255, 0.4);
+        z-index: 1000;
+    }
+
+    .button.mobile::before {
+        content: "+";
+        color: white;
+        font-size: 2.2rem;
+        font-weight: 200;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .button.mobile:hover {
+        transform: rotate(90deg) scale(1.1);
+        box-shadow: 0 8px 20px rgba(110, 68, 255, 0.5);
+    }
+}

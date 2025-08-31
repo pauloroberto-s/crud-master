@@ -1,0 +1,210 @@
+/* Variáveis */
+:root {
+    --primary-color: #6E44FF;
+    --primary-light: #EAE4FF;
+    --secondary-color: #FF9E16;
+    --success-color: #48BB78;
+    --danger-color: #F56565;
+    --dark-color: #2D3748;
+    --light-color: #F8F9FA;
+    --text-color: #2D3748;
+    --text-light: #718096;
+    --border-color: #E2E8F0;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+/* Tabela de registros */
+.records {
+    width: 100%;
+    user-select: none;
+    text-align: left;
+    border-collapse: collapse;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.records th {
+    height: 60px;
+    background: linear-gradient(120deg, var(--primary-color), #7B60D3);
+    color: white;
+    padding-left: 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+}
+
+.records td {
+    height: 60px;
+    padding-left: 24px;
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.records th:last-child,
+.records td:last-child {
+    padding: 0;
+    min-width: 160px;
+    text-align: center;
+}
+
+.records tr {
+    transition: var(--transition);
+}
+
+.records tr:not(:first-child):hover {
+    background-color: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Ações */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.edit-btn {
+    background-color: var(--primary-color);
+}
+
+.edit-btn:hover {
+    background-color: #5D36E0;
+    transform: scale(1.1);
+}
+
+.delete-btn {
+    background-color: var(--danger-color);
+}
+
+.delete-btn:hover {
+    background-color: #E53E3E;
+    transform: scale(1.1);
+}
+
+/* Status badges */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.status-active {
+    background-color: rgba(72, 187, 120, 0.15);
+    color: var(--success-color);
+}
+
+.status-inactive {
+    background-color: rgba(245, 101, 101, 0.15);
+    color: var(--danger-color);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .records {
+        min-width: 100%;
+    }
+    
+    .records th {
+        font-size: 0.9rem;
+        padding-left: 16px;
+    }
+    
+    .records td {
+        padding-left: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .records {
+        border-spacing: 0 10px;
+    }
+    
+    .records thead {
+        display: none;
+    }
+    
+    .records tr {
+        display: block;
+        box-shadow: var(--shadow);
+        border-radius: var(--border-radius);
+        margin-bottom: 15px;
+        background: white;
+        padding: 15px;
+        transition: var(--transition);
+    }
+    
+    .records td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 15px;
+        height: auto;
+        border-bottom: 1px solid var(--border-color);
+        text-align: right;
+    }
+    
+    .records td:last-child {
+        border-bottom: none;
+        justify-content: center;
+        min-width: auto;
+    }
+    
+    .records td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--dark-color);
+        text-align: left;
+    }
+    
+    .records tr:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        background-color: white;
+    }
+    
+    .action-buttons {
+        justify-content: center;
+        margin-top: 10px;
+    }
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.records tr {
+    animation: fadeIn 0.4s ease-out;
+}
+
+.records tr:nth-child(2) { animation-delay: 0.05s; }
+.records tr:nth-child(3) { animation-delay: 0.1s; }
+.records tr:nth-child(4) { animation-delay: 0.15s; }
+.records tr:nth-child(5) { animation-delay: 0.2s; }
